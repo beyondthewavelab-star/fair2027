@@ -81,22 +81,33 @@
     </section>
 
     <!-- 攤位資訊 -->
-    <section class="page section" data-page="stall" hidden>
-      <div class="section-head">
+    <section class="page section stall-page" data-page="stall" hidden>
+      <!-- 第一屏：滿版標題 -->
+      <div class="section-head banner-head banner-marble stall-cover">
         <div><h2 class="circle-title">攤位資訊</h2><p class="en">Our Stall</p></div>
+        <a class="scroll-hint" href="#stall" aria-label="往下滑" onclick="document.getElementById('stallMap').scrollIntoView({behavior:'smooth'});return false;"><span>SCROLL</span><i></i></a>
       </div>
-      <div class="stall">
+
+      <!-- 第二屏：校園平面圖 -->
+      <div class="stall-map sub-page" id="stallMap">
+        <div class="stall-map-head"><p class="sub-en">Find Us</p><h3 class="sub-title">尋味地圖</h3></div>
         <div class="map-wrap">
           <img id="mapImg" alt="校園平面圖，標示我們的攤位位置" hidden>
           <div class="ph-box" id="mapPh">校園平面圖（待上傳）</div>
           <div class="pin" id="pin" hidden><span data-bind="stallNumber" data-ph="編號"></span><em>我們在這！</em></div>
         </div>
-        <ol class="info-list">
-          <li><div><h4>位置</h4><p data-bind="location" data-ph="攤位位置"></p></div></li>
-          <li><div><h4>日期</h4><p><span data-bind="dateText" data-ph="日期"></span><span class="count">倒數 <em id="countdown">—</em></span></p></div></li>
-          <li><div><h4>時間</h4><p data-bind="time" data-ph="營業時間"></p></div></li>
-          <li><div><h4>付款</h4><p id="payment" data-ph="付款方式"></p></div></li>
-        </ol>
+      </div>
+
+      <!-- 第三屏：位置／日期／時間／付款 -->
+      <div class="stall-info sub-page" id="stallInfo">
+        <div class="invite">
+          <div class="stall-map-head"><p class="sub-en">You&#39;re Invited</p><h3 class="sub-title">誠摯邀請</h3></div>
+          <div class="invite-item"><p class="sub-en">Date</p><h4>營業日</h4><p data-bind="dateText" data-ph="日期"></p></div>
+          <span class="invite-dot" aria-hidden="true"></span>
+          <div class="invite-item"><p class="sub-en">Hours</p><h4>品鑑時段</h4><p data-bind="time" data-ph="營業時間"></p></div>
+          <span class="invite-dot" aria-hidden="true"></span>
+          <div class="invite-item"><p class="sub-en">Payment</p><h4>付款方式</h4><p id="payment" data-ph="付款方式"></p></div>
+        </div>
       </div>
     </section>
 

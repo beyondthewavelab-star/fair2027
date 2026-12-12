@@ -14,10 +14,13 @@ function localAnswer(message, info, productsData, faq) {
   const menu = cats.map((c) => (c ? `【${c}】\n` : '') + products.filter((p) => (p.category || '') === c).map(line).join('\n')).join('\n');
   const st = info.stall || {};
   const vars = { ...st, school: info.school, className: info.className,
-    teacher: info.about && info.about.teacher, payment: (st.payment || []).join('、'), menu };
+    teacher: info.about && info.about.teacher, payment: (st.payment || []).join('、'), menu, date: (st.date || '').replace(/-0?/g, '/') };
 
   // 1) 問到某個商品（名稱較長的先比對，避免「抹茶拿鐵」被當成「拿鐵」）
-  const p = [...products].sort((a, b) => b.name.length - a.name.length).find((x) => q.includes(x.name));
+  // 商品名稱＋舊名（alias）都能比對；較長的先比，避免「抹茶拿鐵」被當成「抹茶」
+  const names = products.flatMap((x) => [x.name, ...(x.alias || [])].map((n) => [n, x]));
+  const hit = names.sort((a, b) => b[0].length - a[0].length).find(([n]) => q.includes(n));
+  const p = hit && hit[1];
   if (p) return p.soldOut ? `${p.name}今天已經賣完了，謝謝支持！下次請早 🙏`
     : `${p.emoji || ''} ${p.name} 一份 ${p.price} 元。${p.desc ? '\n' + p.desc : ''}`.trim();
 

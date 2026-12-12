@@ -41,7 +41,7 @@ DATA.then(({ info }) => {
   let dateText = '';
   if (st.date) {
     const [y, mo, da] = st.date.split('-').map(Number);
-    dateText = `${mo} 月 ${da} 日（${'日一二三四五六'[new Date(Date.UTC(y, mo - 1, da)).getUTCDay()]}）`;
+    dateText = `${y}/${mo}/${da}（${'日一二三四五六'[new Date(Date.UTC(y, mo - 1, da)).getUTCDay()]}）`;
   }
   const vals = {
     siteName: info.siteName, school: info.school, schoolEn: info.schoolEn, className: info.className, slogan: info.slogan,
@@ -59,19 +59,11 @@ DATA.then(({ info }) => {
     Object.assign($('#pin').style, { left: `${+st.x}%`, top: `${+st.y}%` }); $('#pin').hidden = false;
   }
 
-  if (st.date) {
-    const start = new Date(`${st.date}T${(st.time.match(/\d{1,2}:\d{2}/) || ['00:00'])[0].padStart(5, '0')}:00+08:00`);
-    const tick = () => {
-      const days = Math.ceil((start - Date.now()) / 864e5);
-      $('#countdown').textContent = days > 0 ? `${days} 天` : days === 0 ? '就是今天！' : '感謝光臨';
-    };
-    tick(); setInterval(tick, 60e3);
-  }
   showNotice(info.notice);
 });
 
 // ---------- 關於我們：四段往下滑（網址 #about/coffee 會直接滑到那一段） ----------
-const ABOUT_ART = ['img/art1.jpg', 'img/art5.jpg', 'img/art2.jpg', 'img/art4.jpg'];
+const ABOUT_ART = ['img/art1.jpg', 'img/art3.jpg', 'img/art5.jpg', 'img/art2.jpg', 'img/art4.jpg'];
 let aboutPages = [], aboutBuilt = false, aboutSpy = null;
 function buildAbout() {
   if (aboutBuilt || !aboutPages.length) return;
@@ -203,4 +195,12 @@ $('#chatForm').onsubmit = (e) => {
   const el = document.querySelector('.statement-inner');
   if (!('IntersectionObserver' in window)) return el.classList.add('in');
   new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add('in'); ob.disconnect(); } }), { threshold: .4 }).observe(el);
+})();
+
+// 攤位資訊：每一屏滑到時淡入
+(() => {
+  const els = document.querySelectorAll('.stall-page .sub-page');
+  if (!('IntersectionObserver' in window)) return els.forEach((el) => el.classList.add('in'));
+  const ob = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target); } }), { threshold: .2 });
+  els.forEach((el) => ob.observe(el));
 })();
