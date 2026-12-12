@@ -1,0 +1,99 @@
+{
+  "_說明": "category 分類（同分類會排在一起）；name 品名、emoji、price 價格（數字）、desc 說明（可留空）、image 照片路徑（放 public/img/，可留空）、tag（招牌／限量，可留空）、soldOut（賣完改 true）。",
+  "categories": [
+    "飲品類",
+    "甜品類"
+  ],
+  "products": [
+    {
+      "category": "飲品類",
+      "name": "手沖咖啡",
+      "emoji": "☕",
+      "price": 80,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "飲品類",
+      "name": "拿鐵",
+      "emoji": "🥛",
+      "price": 100,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "飲品類",
+      "name": "抹茶",
+      "emoji": "🍵",
+      "price": 60,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "飲品類",
+      "name": "抹茶拿鐵",
+      "emoji": "🍵",
+      "price": 70,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "甜品類",
+      "name": "拿破崙蛋糕",
+      "emoji": "🍰",
+      "price": 65,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "甜品類",
+      "name": "可可餅乾",
+      "emoji": "🍪",
+      "price": 60,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "甜品類",
+      "name": "蛋塔",
+      "emoji": "🥧",
+      "price": 45,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "甜品類",
+      "name": "法蘭酥",
+      "emoji": "🧇",
+      "price": 50,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "甜品類",
+      "name": "寒天Q棒",
+      "emoji": "🍡",
+      "price": 30,
+      "desc": "",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    }
+  ]
+}

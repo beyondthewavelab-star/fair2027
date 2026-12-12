@@ -1,0 +1,50 @@
+{
+  "_說明": "image 填圖片路徑（例如 /img/fengguo.jpg，放在 public/img/），沒有照片就留空，會顯示 emoji。tag 可寫「招牌」「限量」；soldOut 改成 true 會顯示「已售完」。",
+  "products": [
+    {
+      "name": "黑糖粉粿",
+      "emoji": "🍮",
+      "price": 30,
+      "desc": "手工黑糖粉粿，Q 彈不黏牙，淋上黑糖蜜。",
+      "tag": "招牌",
+      "soldOut": false,
+      "image": ""
+    },
+    {
+      "name": "粉圓冰",
+      "emoji": "🍧",
+      "price": 35,
+      "desc": "現煮粉圓配剉冰，可加煉乳。",
+      "tag": "",
+      "soldOut": false,
+      "image": ""
+    },
+    {
+      "name": "紅豆湯圓",
+      "emoji": "🥣",
+      "price": 35,
+      "desc": "同學親手搓的湯圓，紅豆煮了一整個晚上。",
+      "tag": "",
+      "soldOut": false,
+      "image": ""
+    },
+    {
+      "name": "古早味雞蛋糕",
+      "emoji": "🧁",
+      "price": 40,
+      "desc": "現烤雞蛋糕一袋 6 顆，香香的蛋味。",
+      "tag": "限量",
+      "soldOut": false,
+      "image": ""
+    },
+    {
+      "name": "冬瓜檸檬",
+      "emoji": "🧋",
+      "price": 25,
+      "desc": "自己熬的冬瓜茶加新鮮檸檬，解膩剛好。",
+      "tag": "",
+      "soldOut": false,
+      "image": ""
+    }
+  ]
+}

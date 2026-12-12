@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" font-family="sans-serif">
+  <!-- 示意平面圖：換成學校真正的平面圖後即可刪除 -->
+  <rect width="1000" height="625" fill="#f7efe0"/>
+  <rect x="30" y="30" width="940" height="545" rx="24" fill="none" stroke="#c9a77c" stroke-width="4" stroke-dasharray="14 10"/>
+  <!-- 操場 -->
+  <rect x="90" y="300" width="460" height="230" rx="115" fill="#e3ecd3" stroke="#7a9a5b" stroke-width="3"/>
+  <text x="320" y="510" text-anchor="middle" fill="#7a9a5b" font-size="22">操場（遊戲區）</text>
+  <!-- 美食街 -->
+  <rect x="120" y="120" width="500" height="110" rx="16" fill="#f6d9cf" stroke="#d9674e" stroke-width="3"/>
+  <text x="370" y="110" text-anchor="middle" fill="#d9674e" font-size="22">中廊美食街</text>
+  <!-- 市集 -->
+  <rect x="680" y="120" width="230" height="200" rx="16" fill="#e6efd9" stroke="#7a9a5b" stroke-width="3"/>
+  <text x="795" y="110" text-anchor="middle" fill="#5f7d45" font-size="22">手作市集</text>
+  <!-- 校門 -->
+  <rect x="640" y="430" width="300" height="130" rx="16" fill="#dce9ef" stroke="#6f9fb4" stroke-width="3"/>
+  <text x="790" y="420" text-anchor="middle" fill="#4f7f94" font-size="22">校門口</text>
+  <!-- 舞台 -->
+  <rect x="80" y="245" width="100" height="40" rx="8" fill="#fbe7b8" stroke="#e8b44c" stroke-width="3"/>
+  <text x="130" y="272" text-anchor="middle" fill="#9c7420" font-size="18">舞台</text>
+  <text x="500" y="608" text-anchor="middle" fill="#b09676" font-size="16">※ 示意圖，請替換為學校平面圖</text>
+</svg>
