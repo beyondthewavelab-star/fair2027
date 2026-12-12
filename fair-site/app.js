@@ -32,6 +32,7 @@ const DATA = Promise.all(['data/info.json', 'data/products.json', 'data/faq.json
 // ---------- 班級與攤位資訊 ----------
 DATA.then(({ info }) => {
   loadAnalytics(info.analyticsId);
+  aboutPages = (info.about && info.about.pages) || [];
   const st = info.stall;
   let dateText = '';
   if (st.date) {
@@ -39,20 +40,15 @@ DATA.then(({ info }) => {
     dateText = `${mo} 月 ${da} 日（${'日一二三四五六'[new Date(Date.UTC(y, mo - 1, da)).getUTCDay()]}）`;
   }
   const vals = {
-    siteName: info.siteName, school: info.school, className: info.className, slogan: info.slogan,
-    description: info.description, aboutText: info.about.text, teacher: info.about.teacher,
+    siteName: info.siteName, school: info.school, schoolEn: info.schoolEn, className: info.className, slogan: info.slogan,
+    description: info.description,
     stallNumber: st.number, location: st.location, time: st.time, dateText,
   };
   document.title = info.siteName ? `${info.siteName}｜${info.school || ''}園遊會` : '園遊會班級攤位';
   document.querySelectorAll('[data-bind]').forEach((el) => fill(el, vals[el.dataset.bind]));
 
   if (info.heroImage) $('#heroArt img').src = rel(info.heroImage);
-  $('#features').innerHTML = info.features.length
-    ? info.features.map((f) => `<li>${esc(f)}</li>`).join('')
-    : [1, 2, 3].map((n) => `<li class="ph">特色 ${n}</li>`).join('');
-  $('#stats').innerHTML = info.about.stats.length
-    ? info.about.stats.map((s) => `<div class="stat"><strong>${esc(s.num)}</strong><span>${esc(s.label)}</span></div>`).join('')
-    : [1, 2, 3].map(() => '<div class="stat ph-card"><strong>00</strong><span>數字說明</span></div>').join('');
+  renderAbout(location.hash.split('/')[1]);
   fill($('#payment'), st.payment.join('、'));
   if (st.mapImage) {
     $('#mapImg').src = rel(st.mapImage); $('#mapImg').hidden = false; $('#mapPh').hidden = true;
@@ -70,6 +66,37 @@ DATA.then(({ info }) => {
   showNotice(info.notice);
 });
 
+// ---------- 關於我們：四段往下滑（網址 #about/coffee 會直接滑到那一段） ----------
+const ABOUT_ART = ['img/art1.jpg', 'img/art5.jpg', 'img/art2.jpg', 'img/art4.jpg'];
+let aboutPages = [], aboutBuilt = false, aboutSpy = null;
+function buildAbout() {
+  if (aboutBuilt || !aboutPages.length) return;
+  aboutBuilt = true;
+  $('#aboutList').innerHTML = aboutPages.map((p, k) => `
+    <article class="sub-page${k % 2 ? ' flip' : ''}" id="about-${esc(p.key)}" data-key="${esc(p.key)}">
+      <div class="sub-art"><img src="${esc(p.image ? rel(p.image) : ABOUT_ART[k % ABOUT_ART.length])}" alt="" loading="lazy"></div>
+      <div class="sub-body">
+        <p class="sub-en">${esc(p.en || '')}</p>
+        <h3 class="sub-title">${esc(p.title || '')}</h3>
+        <p class="sub-heading${p.heading ? '' : ' ph'}">${esc(p.heading || '標題')}</p>
+        <p class="sub-text${p.text ? '' : ' ph'}">${esc(p.text || '內文')}</p>
+      </div>
+    </article>`).join('');
+  // 每段第一次出現時淡入
+  aboutSpy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  document.querySelectorAll('.sub-page').forEach((el) => aboutSpy.observe(el));
+}
+function renderAbout(key) {
+  buildAbout();
+  const el = key && document.getElementById('about-' + key);
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+
 // ---------- 開頁公告（同一次瀏覽只跳一次） ----------
 function showNotice(n) {
   if (!n || !n.enabled || sessionStorage.getItem('noticeSeen')) return;
@@ -86,7 +113,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#not
 
 // ---------- 商品（依分類分組） ----------
 const CAT_ART = ['img/art5.jpg', 'img/art1.jpg', 'img/art2.jpg', 'img/art4.jpg'];
-const CAT_EN = { 飲品類: 'Drinks', 甜品類: 'Desserts', 點心類: 'Snacks', 主食類: 'Meals' };
+const CAT_EN = { 飲品類: 'Signature · Drinks', 甜品類: 'Signature · Desserts', 點心類: 'Signature · Snacks', 主食類: 'Signature · Meals' };
 function itemHTML(p) {
   // 每個商品：圖片、品名＋價格、文字敘述（沒填的顯示灰色提示）
   return `<article class="item${p.soldOut ? ' sold-out' : ''}">
@@ -95,6 +122,7 @@ function itemHTML(p) {
       ? `<img src="${esc(rel(p.image))}" alt="${esc(p.name)}" loading="lazy">`
       : `<span class="pic-emoji" aria-hidden="true">${esc(p.emoji)}</span><span class="pic-ph">圖片待上傳</span>`}</div>
     <div class="item-body">
+      <p class="limited">LIMITED</p>
       <div class="item-top"><h4>${esc(p.name)}</h4><div class="price">${esc(p.price)}<small>元</small></div></div>
       <p class="${p.desc ? '' : 'ph'}">${esc(p.desc || '文字敘述')}</p>
     </div>
@@ -123,13 +151,14 @@ DATA.then(({ products: data }) => {
 const PAGES = ['home', 'about', 'stall', 'products', 'ai'];
 const links = [...document.querySelectorAll('.nav-menu a, .nav-logo')];
 function route() {
-  const id = location.hash.slice(1);
+  const [id, sub] = location.hash.slice(1).split('/');
   const page = PAGES.includes(id) ? id : 'home';
+  if (page === 'about') renderAbout(sub);
   document.querySelectorAll('.page').forEach((s) => { s.hidden = s.dataset.page !== page; });
   links.forEach((a) => a.classList.toggle('active', a.hash === '#' + page));
   $('.float-btn').hidden = page === 'ai';
   $('#nav-toggle').checked = false;
-  window.scrollTo(0, 0);
+  if (!(page === 'about' && sub)) window.scrollTo(0, 0);
   trackPage(page);
   if (page === 'ai') setTimeout(() => $('#chatInput').focus({ preventScroll: true }), 50);
 }

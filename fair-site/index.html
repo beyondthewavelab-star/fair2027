@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1719">
+  <meta name="color-scheme" content="dark">
   <title>園遊會班級攤位</title>
   <meta name="description" content="園遊會班級攤位：商品介紹、攤位位置與 AI 客服。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,12 +46,12 @@
     <!-- 主視覺 -->
     <section class="page hero" data-page="home">
       <div class="hero-text">
-        <p class="eyebrow"><span data-bind="school" data-ph="學校名稱"></span>．園遊會</p>
+        <p class="eyebrow"><span data-bind="school" data-ph="學校名稱"></span>．<span data-bind="className" data-ph="班級"></span><span class="school-en" data-bind="schoolEn" data-ph="School name in English"></span></p>
         <h1 class="circle-title"><span data-bind="siteName" data-ph="網站名稱"></span></h1>
         <p class="sub" data-bind="slogan" data-ph="口號"></p>
         <p class="desc" data-bind="description" data-ph="攤位簡介"></p>
         <div class="cta">
-          <a class="btn" href="#products">看菜單</a>
+          <a class="btn" href="#products">品鑑菜單</a>
           <a class="btn btn-ghost" href="#stall">攤位在哪</a>
         </div>
         <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -60,27 +62,15 @@
     <!-- 關於我們 -->
     <section class="page section" data-page="about" hidden>
       <div class="section-head">
-        <span class="num">01</span>
         <div><h2 class="circle-title">關於我們</h2><p class="en">About Us</p></div>
       </div>
-      <div class="about">
-        <div class="about-art" aria-hidden="true">
-          <img src="img/art1.jpg" alt="" class="orb orb-1">
-          <img src="img/art2.jpg" alt="" class="orb orb-2">
-        </div>
-        <div class="about-body">
-          <p class="lead" data-bind="aboutText" data-ph="班級介紹文字"></p>
-          <ul class="facts" id="features"></ul>
-          <div class="stats" id="stats"></div>
-          <p class="teacher" data-bind="teacher" data-ph="導師"></p>
-        </div>
-      </div>
+      <!-- 關於我們：團隊／咖啡／糕點／服務，往下滑依序出現 -->
+      <div class="about-list" id="aboutList"></div>
     </section>
 
     <!-- 攤位資訊 -->
     <section class="page section" data-page="stall" hidden>
       <div class="section-head">
-        <span class="num">02</span>
         <div><h2 class="circle-title">攤位資訊</h2><p class="en">Our Stall</p></div>
       </div>
       <div class="stall">
@@ -90,10 +80,10 @@
           <div class="pin" id="pin" hidden><span data-bind="stallNumber" data-ph="編號"></span><em>我們在這！</em></div>
         </div>
         <ol class="info-list">
-          <li><b>1</b><div><h4>位置</h4><p data-bind="location" data-ph="攤位位置"></p></div></li>
-          <li><b>2</b><div><h4>日期</h4><p><span data-bind="dateText" data-ph="日期"></span><span class="count">倒數 <em id="countdown">—</em></span></p></div></li>
-          <li><b>3</b><div><h4>時間</h4><p data-bind="time" data-ph="營業時間"></p></div></li>
-          <li><b>4</b><div><h4>付款</h4><p id="payment" data-ph="付款方式"></p></div></li>
+          <li><div><h4>位置</h4><p data-bind="location" data-ph="攤位位置"></p></div></li>
+          <li><div><h4>日期</h4><p><span data-bind="dateText" data-ph="日期"></span><span class="count">倒數 <em id="countdown">—</em></span></p></div></li>
+          <li><div><h4>時間</h4><p data-bind="time" data-ph="營業時間"></p></div></li>
+          <li><div><h4>付款</h4><p id="payment" data-ph="付款方式"></p></div></li>
         </ol>
       </div>
     </section>
@@ -101,8 +91,7 @@
     <!-- 商品項目 -->
     <section class="page section" data-page="products" hidden>
       <div class="section-head">
-        <span class="num">03</span>
-        <div><h2 class="circle-title">商品項目</h2><p class="en">Menu</p></div>
+        <div><h2 class="circle-title">典藏系列</h2><p class="en">Signature Collection</p></div>
       </div>
       <div class="menu" id="productList"></div>
     </section>
@@ -110,7 +99,6 @@
     <!-- AI 客服 -->
     <section class="page section" data-page="ai" hidden>
       <div class="section-head">
-        <span class="num">04</span>
         <div><h2 class="circle-title">AI 客服</h2><p class="en">Ask Us</p></div>
       </div>
       <div class="chat-wrap">
@@ -131,7 +119,7 @@
     <img src="img/art3.jpg" alt="" class="footer-art">
     <div class="footer-text">
       <p class="quote">Thank you</p>
-      <p><span data-bind="school" data-ph="學校名稱"></span> <span data-bind="className" data-ph="班級"></span>．謝謝你的支持</p>
+      <p><span data-bind="school" data-ph="學校名稱"></span> <span data-bind="className" data-ph="班級"></span>．謝謝你的支持<span class="school-en" data-bind="schoolEn" data-ph="School name in English"></span></p>
     </div>
   </footer>
 

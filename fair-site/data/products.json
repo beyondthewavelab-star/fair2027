@@ -10,7 +10,7 @@
       "name": "手沖咖啡",
       "emoji": "☕",
       "price": 80,
-      "desc": "",
+      "desc": "一滴一滴，等待風味自己開口。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -20,7 +20,7 @@
       "name": "拿鐵",
       "emoji": "🥛",
       "price": 100,
-      "desc": "",
+      "desc": "絲滑奶霧，擁抱濃郁的溫柔。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -30,7 +30,7 @@
       "name": "抹茶",
       "emoji": "🍵",
       "price": 60,
-      "desc": "",
+      "desc": "一抹青綠，一場靜心的茶事。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -40,7 +40,7 @@
       "name": "抹茶拿鐵",
       "emoji": "🍵",
       "price": 70,
-      "desc": "",
+      "desc": "東方的微苦，遇見西方的柔甜。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -50,7 +50,7 @@
       "name": "拿破崙蛋糕",
       "emoji": "🍰",
       "price": 65,
-      "desc": "",
+      "desc": "千層酥脆，層層皆是講究。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -60,7 +60,7 @@
       "name": "可可餅乾",
       "emoji": "🍪",
       "price": 60,
-      "desc": "",
+      "desc": "濃黑可可，酥香於齒間綻放。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -70,7 +70,7 @@
       "name": "蛋塔",
       "emoji": "🥧",
       "price": 45,
-      "desc": "",
+      "desc": "金黃酥殼，裹住溫潤蛋香。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -80,7 +80,7 @@
       "name": "法蘭酥",
       "emoji": "🧇",
       "price": 50,
-      "desc": "",
+      "desc": "輕盈一折，一口法式優雅。",
       "image": "",
       "tag": "",
       "soldOut": false
@@ -90,7 +90,7 @@
       "name": "寒天Q棒",
       "emoji": "🍡",
       "price": 30,
-      "desc": "",
+      "desc": "晶瑩彈潤，清爽不留負擔。",
       "image": "",
       "tag": "",
       "soldOut": false
