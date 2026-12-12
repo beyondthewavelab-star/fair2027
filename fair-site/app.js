@@ -33,6 +33,10 @@ const DATA = Promise.all(['data/info.json', 'data/products.json', 'data/faq.json
 DATA.then(({ info }) => {
   loadAnalytics(info.analyticsId);
   aboutPages = (info.about && info.about.pages) || [];
+  const stm = info.statement || {};
+  fill($('#statementText'), stm.text);
+  $('#statementEn').textContent = stm.en || '';
+  if (stm.image) $('#statementImg').src = rel(stm.image);
   const st = info.stall;
   let dateText = '';
   if (st.date) {
@@ -154,6 +158,7 @@ function route() {
   const [id, sub] = location.hash.slice(1).split('/');
   const page = PAGES.includes(id) ? id : 'home';
   if (page === 'about') renderAbout(sub);
+  document.body.dataset.page = page; // 每頁換不同的深色底圖
   document.querySelectorAll('.page').forEach((s) => { s.hidden = s.dataset.page !== page; });
   links.forEach((a) => a.classList.toggle('active', a.hash === '#' + page));
   $('.float-btn').hidden = page === 'ai';
@@ -192,3 +197,10 @@ $('#chatForm').onsubmit = (e) => {
   const q = $('#chatInput').value.trim();
   if (q) { $('#chatInput').value = ''; ask(q); }
 };
+
+// 首頁大圖那句話：滑到時淡入
+(() => {
+  const el = document.querySelector('.statement-inner');
+  if (!('IntersectionObserver' in window)) return el.classList.add('in');
+  new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add('in'); ob.disconnect(); } }), { threshold: .4 }).observe(el);
+})();

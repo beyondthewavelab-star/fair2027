@@ -6,6 +6,11 @@
   "slogan": "真正的經典，從不追趕經典",
   "heroImage": "",
   "description": "職人手沖・和風抹茶・法式甜點｜以手作之心，獻一日限定之味。",
+  "statement": {
+    "text": "",
+    "en": "",
+    "image": ""
+  },
   "notice": {
     "enabled": false,
     "title": "",
@@ -15,14 +20,6 @@
   "about": {
     "_說明": "關於我們分成四頁，依序顯示。heading 是標題、text 是內文（換行用 \\n）、image 是圖片路徑（例如 img/team.jpg，留空用大理石圖）。",
     "pages": [
-      {
-        "key": "team",
-        "title": "團隊",
-        "en": "The Team",
-        "heading": "",
-        "text": "",
-        "image": ""
-      },
       {
         "key": "coffee",
         "title": "咖啡",
@@ -43,6 +40,14 @@
         "key": "service",
         "title": "服務",
         "en": "The Service",
+        "heading": "",
+        "text": "",
+        "image": ""
+      },
+      {
+        "key": "team",
+        "title": "團隊",
+        "en": "The Team",
         "heading": "",
         "text": "",
         "image": ""

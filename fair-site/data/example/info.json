@@ -6,6 +6,11 @@
   "slogan": "古早味甜點，一口吃回小時候",
   "heroImage": "",
   "description": "晴光國小六年一班的園遊會攤位，賣阿嬤傳授的古早味甜點。全部手工現做，收入用於畢業旅行。",
+  "statement": {
+    "text": "",
+    "en": "",
+    "image": ""
+  },
   "notice": {
     "enabled": true,
     "title": "📢 園遊會當天公告",
@@ -15,14 +20,6 @@
   "about": {
     "_說明": "關於我們分成四頁，依序顯示。heading 是標題、text 是內文（換行用 \\n）、image 是圖片路徑（例如 img/team.jpg，留空用大理石圖）。",
     "pages": [
-      {
-        "key": "team",
-        "title": "團隊",
-        "en": "The Team",
-        "heading": "",
-        "text": "",
-        "image": ""
-      },
       {
         "key": "coffee",
         "title": "咖啡",
@@ -43,6 +40,14 @@
         "key": "service",
         "title": "服務",
         "en": "The Service",
+        "heading": "",
+        "text": "",
+        "image": ""
+      },
+      {
+        "key": "team",
+        "title": "團隊",
+        "en": "The Team",
         "heading": "",
         "text": "",
         "image": ""

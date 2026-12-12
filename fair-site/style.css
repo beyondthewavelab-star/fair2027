@@ -61,7 +61,7 @@ img { max-width: 100%; }
 .btn-ghost:hover { color: var(--on-accent); }
 
 /* ---------- 主視覺（左文右圖，圖用大弧形裁切） ---------- */
-.hero { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: calc(100vh - var(--nav-h)); max-height: 820px; overflow: hidden; }
+.hero { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: calc(100vh - var(--nav-h)); overflow: hidden; }
 .hero::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--sky-2); left: -200px; bottom: -260px; }
 .hero-text { position: relative; padding: 48px 32px 48px max(32px, calc((100vw - 1200px) / 2 + 24px)); }
 .eyebrow { margin: 0 0 18px; color: var(--muted); font-size: .9rem; letter-spacing: .3em; }
@@ -314,4 +314,57 @@ img { max-width: 100%; }
   .sub-page, .sub-page.flip { grid-template-columns: 1fr; gap: 30px; min-height: 0; padding: 50px 0; }
   .sub-page.flip .sub-art { order: 0; }
   .sub-art { max-width: 280px; margin: 0 auto; width: 100%; }
+}
+
+/* ---------- 首頁：往下滑提示 ---------- */
+.scroll-hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--muted); font-size: .68rem; letter-spacing: .5em; z-index: 2; }
+.scroll-hint i { width: 1px; height: 46px; background: linear-gradient(var(--gold), transparent); animation: hint 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- 首頁：滿版大圖＋一句話 ---------- */
+.statement { position: relative; min-height: 100vh; display: grid; place-items: center; overflow: hidden; text-align: center; }
+.statement-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+.statement::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,23,25,.55) 0%, rgba(11,23,25,.82) 70%, var(--bg) 100%); }
+.statement-inner { position: relative; z-index: 1; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.statement-inner.reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.4s ease, transform 1.4s ease; }
+.statement-inner.in { opacity: 1; transform: none; }
+.statement-line { width: 1px; height: 70px; background: linear-gradient(transparent, var(--gold), transparent); }
+.statement-text { margin: 0; font-size: clamp(1.8rem, 4.6vw, 3.4rem); font-weight: 300; letter-spacing: .32em; line-height: 1.6; color: var(--text); text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+.statement-text.ph { color: var(--ph) !important; }
+.statement-en { margin: -8px 0 0; font-size: .78rem; letter-spacing: .5em; color: var(--gold); text-transform: uppercase; }
+.statement-en:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .scroll-hint i { animation: none; } .statement-inner.reveal { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 860px) {
+  .scroll-hint { display: none; }
+  .statement { min-height: 80vh; }
+  .statement-text { letter-spacing: .2em; }
+}
+
+/* ---------- 深色紋理底圖（每頁不同，圖檔在 img/tx-*.jpg） ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(11, 23, 25, .55), rgba(11, 23, 25, .7)), var(--tx, url("img/tx-leather.jpg")) center / cover no-repeat;
+  transition: opacity .4s;
+}
+body { background: var(--bg); }
+body[data-page="home"]     { --tx: url("img/tx-leather.jpg"); }
+body[data-page="about"]    { --tx: url("img/tx-paper.jpg"); }
+body[data-page="stall"]    { --tx: url("img/tx-concrete.jpg"); }
+body[data-page="products"] { --tx: url("img/tx-wood.jpg"); }
+body[data-page="ai"]       { --tx: url("img/tx-stone.jpg"); }
+.hero, .footer { background-color: transparent; }
+.footer { background: linear-gradient(rgba(11, 23, 25, .6), rgba(11, 23, 25, .75)), url("img/tx-plaster.jpg") center / cover; }
+
+/* ---------- 關於我們：咖啡豆滿版標題列 ---------- */
+.banner-head {
+  position: relative; justify-content: center; text-align: center;
+  margin: -64px calc(50% - 50vw) 72px; padding: 90px 24px;
+  background: linear-gradient(rgba(8, 14, 15, .55), rgba(8, 14, 15, .7)), url("img/beans.jpg") center / cover;
+  border-bottom: 1px solid rgba(201, 162, 74, .35);
+}
+.banner-head h2 { letter-spacing: .4em; }
+.banner-head .circle-title::before { display: none; }
+.banner-head .en { color: var(--gold); }
+@media (max-width: 760px) {
+  .banner-head { margin: -64px calc(50% - 50vw) 48px; padding: 64px 20px; }
 }

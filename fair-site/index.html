@@ -57,11 +57,23 @@
         <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
       <div class="hero-art" id="heroArt"><img src="img/hero.jpg" alt=""></div>
+      <a class="scroll-hint" href="#home" aria-label="往下滑" onclick="document.getElementById('statement').scrollIntoView({behavior:'smooth'});return false;"><span>SCROLL</span><i></i></a>
+    </section>
+
+    <!-- 首頁：滿版大圖＋一句話 -->
+    <section class="page statement" data-page="home" id="statement">
+      <img class="statement-bg" id="statementImg" src="img/statement.jpg" alt="">
+      <div class="statement-inner reveal">
+        <span class="statement-line" aria-hidden="true"></span>
+        <p class="statement-text" id="statementText" data-ph="一句話"></p>
+        <p class="statement-en" id="statementEn"></p>
+        <span class="statement-line" aria-hidden="true"></span>
+      </div>
     </section>
 
     <!-- 關於我們 -->
     <section class="page section" data-page="about" hidden>
-      <div class="section-head">
+      <div class="section-head banner-head">
         <div><h2 class="circle-title">關於我們</h2><p class="en">About Us</p></div>
       </div>
       <!-- 關於我們：團隊／咖啡／糕點／服務，往下滑依序出現 -->
