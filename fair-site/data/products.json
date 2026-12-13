@@ -1,0 +1,120 @@
+{
+  "_說明": "category 分類（同分類會排在一起）；name 品名、emoji、price 價格（數字）、desc 說明（可留空）、image 照片路徑（照片放在 img/ 資料夾，填 img/檔名.jpg，可留空）、tag（招牌／限量，可留空）、soldOut（賣完改 true）。",
+  "categories": [
+    "飲品類",
+    "甜品類"
+  ],
+  "products": [
+    {
+      "category": "飲品類",
+      "name": "手沖咖啡",
+      "emoji": "☕",
+      "price": 80,
+      "desc": "一滴一滴，等待風味自己開口。",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "飲品類",
+      "name": "絲絨拿鐵",
+      "emoji": "🥛",
+      "price": 100,
+      "desc": "絲滑奶霧，擁抱濃郁的溫柔。",
+      "image": "",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "拿鐵"
+      ]
+    },
+    {
+      "category": "飲品類",
+      "name": "和風抹茶",
+      "emoji": "🍵",
+      "price": 60,
+      "desc": "一抹青綠，一場靜心的茶事。",
+      "image": "",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "抹茶"
+      ]
+    },
+    {
+      "category": "飲品類",
+      "name": "抹茶歐蕾",
+      "emoji": "🍵",
+      "price": 70,
+      "desc": "東方的微苦，遇見西方的柔甜。",
+      "image": "",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "抹茶拿鐵"
+      ]
+    },
+    {
+      "category": "甜品類",
+      "name": "拿破崙千層",
+      "emoji": "🍰",
+      "price": 65,
+      "desc": "千層酥脆，層層皆是講究。",
+      "image": "img/napoleon.jpg",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "拿破崙蛋糕"
+      ]
+    },
+    {
+      "category": "甜品類",
+      "name": "黑可可酥餅",
+      "emoji": "🍪",
+      "price": 60,
+      "desc": "濃黑可可，酥香於齒間綻放。",
+      "image": "img/cocoa-cookie.jpg",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "可可餅乾"
+      ]
+    },
+    {
+      "category": "甜品類",
+      "name": "黃金蛋塔",
+      "emoji": "🥧",
+      "price": 45,
+      "desc": "金黃酥殼，裹住溫潤蛋香。",
+      "image": "img/egg-tart.jpg",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "蛋塔"
+      ]
+    },
+    {
+      "category": "甜品類",
+      "name": "法蘭酥",
+      "emoji": "🧇",
+      "price": 50,
+      "desc": "輕盈一折，一口法式優雅。",
+      "image": "",
+      "tag": "",
+      "soldOut": false
+    },
+    {
+      "category": "甜品類",
+      "name": "晶凍寒天",
+      "emoji": "🍡",
+      "price": 30,
+      "desc": "晶瑩彈潤，清爽不留負擔。",
+      "image": "img/kanten.jpg",
+      "tag": "",
+      "soldOut": false,
+      "alias": [
+        "寒天Q棒"
+      ]
+    }
+  ]
+}

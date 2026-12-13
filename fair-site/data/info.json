@@ -1,0 +1,80 @@
+{
+  "siteName": "二勤",
+  "school": "再興中學",
+  "schoolEn": "Taipei Private Tsai Hsing Senior High School",
+  "className": "二勤",
+  "slogan": "真正的經典，從不追趕經典",
+  "heroImage": "",
+  "description": "職人手沖・和風抹茶・法式甜點｜以手作之心，獻一日限定之味。",
+  "statement": {
+    "text": "黑如魔鬼，熱如地獄，\n純如天使，甜如愛情。",
+    "en": "Noir comme le diable, chaud comme l'enfer, pur comme un ange, doux comme l'amour.",
+    "image": ""
+  },
+  "notice": {
+    "enabled": false,
+    "title": "",
+    "text": "",
+    "image": ""
+  },
+  "about": {
+    "_說明": "關於我們分成五段，依序往下顯示。heading 是標題、text 是內文（換行用 \\n）、image 是圖片路徑（例如 img/team.jpg，留空用大理石圖）。",
+    "pages": [
+      {
+        "key": "coffee",
+        "title": "咖啡",
+        "en": "The Coffee",
+        "heading": "等待，是最昂貴的原料",
+        "text": "甄選・萃取・臻味。\n此杯，不為所有人。",
+        "image": ""
+      },
+      {
+        "key": "matcha",
+        "title": "抹茶",
+        "en": "The Matcha",
+        "heading": "一抹青綠，自成一派",
+        "text": "茶筅輕刷，泡沫細如雪。\n微苦在前，回甘在後。",
+        "image": ""
+      },
+      {
+        "key": "pastry",
+        "title": "甜品",
+        "en": "The Pâtisserie",
+        "heading": "層層，皆是講究",
+        "text": "從千層到寒天，從酥脆到晶潤。\n甜，從不多一分。",
+        "image": ""
+      },
+      {
+        "key": "service",
+        "title": "服務",
+        "en": "The Service",
+        "heading": "不是被看見，而是無法忽略",
+        "text": "尊享・禮遇・從容。\n為您，僅此一席。",
+        "image": ""
+      },
+      {
+        "key": "team",
+        "title": "團隊",
+        "en": "The Team",
+        "heading": "",
+        "text": "",
+        "image": ""
+      }
+    ]
+  },
+  "stall": {
+    "number": "",
+    "location": "",
+    "date": "2026-12-25",
+    "time": "8 a.m. ～ 12 p.m.",
+    "payment": [
+      "僅收現金"
+    ],
+    "mapImage": "",
+    "x": 50,
+    "y": 50
+  },
+  "analyticsId": "",
+  "aiEndpoint": "",
+  "aiNotes": ""
+}
