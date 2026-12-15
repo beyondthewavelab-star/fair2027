@@ -75,6 +75,6 @@
     "y": 50
   },
   "analyticsId": "",
-  "aiEndpoint": "",
+  "aiEndpoint": "https://fair-ai.beyondthewavelab.workers.dev/",
   "aiNotes": ""
 }
