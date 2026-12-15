@@ -1,5 +1,5 @@
 {
-  "_說明": "category 分類（同分類會排在一起）；name 品名、emoji、price 價格（數字）、desc 說明（可留空）、image 照片路徑（照片放在 img/ 資料夾，填 img/檔名.jpg，可留空）、tag（招牌／限量，可留空）、soldOut（賣完改 true）。",
+  "_說明": "category 分類（同分類會排在一起）；name 品名、emoji、price 價格（數字）、desc 說明（可留空）、image 照片路徑（照片放在 img/ 資料夾，填 img/檔名.jpg，可留空）、tag（招牌／限量，可留空）、soldOut（賣完改 true）、details（給 AI 參考的細節：冷熱、份量、原料、限量等，網頁不顯示，可留空）。",
   "categories": [
     "飲品類",
     "甜品類"
@@ -13,7 +13,8 @@
       "desc": "一滴一滴，等待風味自己開口。",
       "image": "",
       "tag": "",
-      "soldOut": false
+      "soldOut": false,
+      "details": "熱飲・12oz・咖啡豆產地：印尼、巴西・風味：核果香料，平衡沉穩"
     },
     {
       "category": "飲品類",
@@ -26,7 +27,8 @@
       "soldOut": false,
       "alias": [
         "拿鐵"
-      ]
+      ],
+      "details": "熱飲・12oz・使用鮮奶・限量 70 杯"
     },
     {
       "category": "飲品類",
@@ -39,7 +41,8 @@
       "soldOut": false,
       "alias": [
         "抹茶"
-      ]
+      ],
+      "details": "8oz"
     },
     {
       "category": "飲品類",
@@ -52,7 +55,8 @@
       "soldOut": false,
       "alias": [
         "抹茶拿鐵"
-      ]
+      ],
+      "details": "8oz"
     },
     {
       "category": "甜品類",
@@ -65,7 +69,8 @@
       "soldOut": false,
       "alias": [
         "拿破崙蛋糕"
-      ]
+      ],
+      "details": "限量 30 份"
     },
     {
       "category": "甜品類",
@@ -78,7 +83,8 @@
       "soldOut": false,
       "alias": [
         "可可餅乾"
-      ]
+      ],
+      "details": "限量 30 份"
     },
     {
       "category": "甜品類",
@@ -91,7 +97,8 @@
       "soldOut": false,
       "alias": [
         "蛋塔"
-      ]
+      ],
+      "details": "冷吃・限量 30 份"
     },
     {
       "category": "甜品類",
@@ -101,7 +108,8 @@
       "desc": "薄脆輕盈，夾藏一抹奶香。",
       "image": "",
       "tag": "",
-      "soldOut": false
+      "soldOut": false,
+      "details": "限量 30 份"
     },
     {
       "category": "甜品類",
@@ -114,7 +122,8 @@
       "soldOut": false,
       "alias": [
         "寒天Q棒"
-      ]
+      ],
+      "details": "口味 10 種：多多、葡萄、荔枝、百香、草莓、蘋果、鳳梨、柳丁、水蜜桃、芒果・限量 180 支"
     }
   ]
 }

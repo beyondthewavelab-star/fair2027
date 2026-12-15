@@ -3,5 +3,5 @@
   { "keywords": ["時間", "幾點", "日期", "哪天", "什麼時候", "營業"], "answer": "{date}，{time} 都在喔！" },
   { "keywords": ["付款", "園遊券", "現金", "付錢"], "answer": "付款方式：{payment}。" },
   { "keywords": ["賣什麼", "菜單", "商品", "有什麼", "價格", "多少錢", "價錢"], "answer": "{menu}" },
-  { "keywords": ["你們是", "誰", "班級", "老師"], "answer": "我們是{school}{className}。{teacher}" }
+  { "keywords": ["你們是", "誰", "班級", "老師"], "answer": "我們是{school}{className}，班導師是{teacher}老師。" }
 ]

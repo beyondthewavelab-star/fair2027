@@ -19,6 +19,7 @@
   },
   "about": {
     "_說明": "關於我們分成五段，依序往下顯示。heading 是標題、text 是內文（換行用 \\n）、image 是圖片路徑（例如 img/team.jpg，留空用大理石圖）。",
+    "teacher": "黃明揚",
     "pages": [
       {
         "key": "coffee",
@@ -76,5 +77,5 @@
   },
   "analyticsId": "",
   "aiEndpoint": "https://fair-ai.beyondthewavelab.workers.dev/",
-  "aiNotes": ""
+  "aiNotes": "標示限量的商品售完為止，賣完不補貨。不提供預訂或保留。目前沒有素食或無麩質的選項。"
 }
