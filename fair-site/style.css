@@ -241,7 +241,7 @@ img { max-width: 100%; }
 .ph-card { border-color: var(--line); }
 .map-wrap img { opacity: .92; }
 
-/* ---------- 關於我們：往下滑的五段 ---------- */
+/* ---------- 關於我們：往下滑的四段 ---------- */
 .about-list { display: grid; }
 .sub-page {
   display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 80px; align-items: center;

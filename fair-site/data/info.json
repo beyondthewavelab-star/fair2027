@@ -18,7 +18,7 @@
     "image": ""
   },
   "about": {
-    "_說明": "關於我們分成五段，依序往下顯示。heading 是標題、text 是內文（換行用 \\n）、image 是圖片路徑（例如 img/team.jpg，留空用大理石圖）。",
+    "_說明": "關於我們分成四段，依序往下顯示。heading 是標題、text 是內文（換行用 \\n）、image 是圖片路徑（例如 img/coffee.jpg，留空用大理石圖）。",
     "teacher": "黃明揚",
     "pages": [
       {
@@ -52,14 +52,6 @@
         "heading": "不是被看見，而是無法忽略",
         "text": "尊享・禮遇・從容。\n為您，僅此一席。",
         "image": "img/apron.jpg"
-      },
-      {
-        "key": "team",
-        "title": "團隊",
-        "en": "The Team",
-        "heading": "",
-        "text": "",
-        "image": ""
       }
     ]
   },
