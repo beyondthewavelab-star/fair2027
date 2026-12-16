@@ -56,16 +56,16 @@
     ]
   },
   "stall": {
-    "number": "",
+    "number": "15",
     "location": "",
     "date": "2026-12-25",
     "time": "8 a.m. ～ 12 p.m.",
     "payment": [
       "僅收現金"
     ],
-    "mapImage": "",
-    "x": 50,
-    "y": 50
+    "mapImage": "img/stall-map.png",
+    "x": null,
+    "y": null
   },
   "analyticsId": "",
   "aiEndpoint": "https://fair-ai.beyondthewavelab.workers.dev/",

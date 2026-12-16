@@ -72,7 +72,9 @@ DATA.then(({ info }) => {
   fill($('#payment'), st.payment.join('、'));
   if (st.mapImage) {
     $('#mapImg').src = rel(st.mapImage); $('#mapImg').hidden = false; $('#mapPh').hidden = true;
-    Object.assign($('#pin').style, { left: `${+st.x}%`, top: `${+st.y}%` }); $('#pin').hidden = false;
+    if (typeof st.x === 'number' && typeof st.y === 'number') {
+      Object.assign($('#pin').style, { left: `${st.x}%`, top: `${st.y}%` }); $('#pin').hidden = false;
+    }
   }
 
   showNotice(info.notice);

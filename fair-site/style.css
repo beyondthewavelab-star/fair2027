@@ -329,7 +329,7 @@ body[data-page="ai"]       { --tx: url("img/tx-stone.jpg"); }
 .stall-page .sub-page + .sub-page { border-top: 1px solid var(--line); }
 .stall-map-head { text-align: center; }
 .stall-map-head .sub-title { margin-bottom: 0; }
-.stall-map .map-wrap { width: min(100%, calc((100vh - var(--nav-h) - 260px) * 16 / 9)); margin: 0 auto; }
+.stall-map .map-wrap { width: min(100%, calc((100vh - var(--nav-h) - 260px) * 1600 / 1080)); margin: 0 auto; }
 .stall-map .ph-box { aspect-ratio: 16 / 9; border-radius: 0; border: 0; letter-spacing: .3em; }
 @media (max-width: 860px) {
   .stall-page .sub-page { gap: 30px; padding: 56px 0; }
