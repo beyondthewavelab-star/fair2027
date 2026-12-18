@@ -60,7 +60,7 @@ DATA.then(({ info }) => {
     description: info.description,
     stallNumber: st.number, location: st.location, time: st.time, dateText,
   };
-  document.title = info.siteName ? `${info.siteName}｜${info.school || ''}園遊會` : '園遊會班級攤位';
+  document.title = info.siteName ? `${info.siteName}｜校慶攤位官網` : '校慶攤位官網';
   document.querySelectorAll('[data-bind]').forEach((el) => fill(el, vals[el.dataset.bind]));
 
   // 首頁副標：用「｜」分成兩段，手機版各自一行、置中
