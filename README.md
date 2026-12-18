@@ -11,9 +11,11 @@
 上架後，GitHub 專案裡的樣子：
 
 ```
-fair2027/            ← 專案（repository）
-├── index.html       ← 跳轉頁：打開專案網址時，自動帶到 fair-site/
-└── fair-site/       ← 整個網站（就是這個資料夾）
+fair2027/            ← 專案（repository），網站檔案直接放在最外層
+├── index.html
+├── app.js、chat.js、style.css
+├── data/、img/、worker/
+└── fair-site/       ← 只剩跳轉頁：舊網址 …/fair-site/ 會自動轉到新網址
 ```
 
 1. 到 <https://github.com> 註冊並登入。
@@ -22,28 +24,20 @@ fair2027/            ← 專案（repository）
    - 選 **Public**（免費帳號的 GitHub Pages 需要公開）
    - 按 **Create repository**
 3. 在新的專案頁面點 **uploading an existing file**（或 Add file → Upload files）。
-4. 從檔案總管把解壓縮後的 **`fair-site` 資料夾整個拖進去**（不要上傳 zip 檔本身），按下方綠色 **Commit changes**。
-5. 建立跳轉頁：Add file → **Create new file**，檔名填 `index.html`，內容貼上下面這段，按 **Commit changes**：
-
-   ```html
-   <!DOCTYPE html>
-   <meta charset="utf-8">
-   <meta http-equiv="refresh" content="0; url=fair-site/">
-   <a href="fair-site/">進入網站</a>
-   ```
-6. 到 **Settings → Pages**：
+4. 從檔案總管打開解壓縮後的網站資料夾，把**裡面所有檔案和資料夾**一起拖進去（不要上傳 zip 檔本身），按下方綠色 **Commit changes**。
+5. 到 **Settings → Pages**：
    - Source 選 **Deploy from a branch**
    - Branch 選 **main**、資料夾選 **/(root)**，按 **Save**
-7. 等 1～2 分鐘，重新整理 Settings → Pages，上面會出現網址：
+6. 等 1～2 分鐘，重新整理 Settings → Pages，上面會出現網址：
    `https://你的帳號.github.io/fair2027/`
-   打開會自動跳到 `…/fair2027/fair-site/`，這就是網站網址，可以做成 QR code 印在海報上。
+   這就是網站網址，可以做成 QR code 印在海報上。
 
 ### 更新網站
-之後要換新版本時，一樣 Add file → Upload files，把整個 `fair-site` 資料夾拖進去 → **Commit changes**，同名檔案會被新版蓋掉。
+之後要換新版本時，一樣 Add file → Upload files，把網站資料夾裡的檔案拖進去 → **Commit changes**，同名檔案會被新版蓋掉。
 
 ## 二、之後怎麼修改
 
-在 GitHub 專案頁面點進 `fair-site` 資料夾，點開要改的檔案 → 右上角鉛筆圖示 ✏️ → 修改 → **Commit changes**。
+在 GitHub 專案頁面點開要改的檔案 → 右上角鉛筆圖示 ✏️ → 修改 → **Commit changes**。
 1～2 分鐘後網站會自動更新（手機上若沒變，重新整理一下）。
 
 要換圖片：進到 `img` 資料夾 → Add file → Upload files，上傳同名檔案就會蓋掉舊的。
@@ -87,7 +81,7 @@ fair2027/            ← 專案（repository）
 
 ## 五、在自己電腦預覽
 
-直接雙擊 `index.html` 會讀不到資料（瀏覽器的安全限制）。在 `fair-site` 資料夾裡開終端機執行：
+直接雙擊 `index.html` 會讀不到資料（瀏覽器的安全限制）。在專案資料夾（`index.html` 所在的地方）開終端機執行：
 
 ```bash
 python3 -m http.server 8000
