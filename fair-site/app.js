@@ -177,7 +177,7 @@ function route() {
   if (page === 'ai') setTimeout(() => $('#chatInput').focus({ preventScroll: true }), 50);
 }
 window.addEventListener('hashchange', route);
-// 首頁統一用不帶 #home 的網址（…/fair2027/），兩個網址不再並存
+// 首頁統一用不帶 #home 的網址（…/fair-site/），兩個網址不再並存
 const HOME_URL = location.pathname + location.search;
 if (location.hash === '#home') history.replaceState(null, '', HOME_URL);
 document.querySelectorAll('a[href="#home"]:not(.scroll-hint)').forEach((a) => a.addEventListener('click', (e) => {
