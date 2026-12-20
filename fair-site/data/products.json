@@ -36,7 +36,7 @@
       "emoji": "🍵",
       "price": 60,
       "desc": "一抹青綠，一場靜心的茶事。",
-      "image": "",
+      "image": "img/matcha.jpg",
       "tag": "",
       "soldOut": false,
       "alias": [
@@ -50,7 +50,7 @@
       "emoji": "🍵",
       "price": 70,
       "desc": "東方的微苦，遇見西方的柔甜。",
-      "image": "",
+      "image": "img/matcha.jpg",
       "tag": "",
       "soldOut": false,
       "alias": [
