@@ -11,7 +11,7 @@
       "emoji": "☕",
       "price": 80,
       "desc": "一滴一滴，等待風味自己開口。",
-      "image": "",
+      "image": "img/pour-over.jpg",
       "tag": "",
       "soldOut": false,
       "details": "熱飲・12oz・咖啡豆產地：印尼、巴西・風味：核果香料，平衡沉穩"
@@ -22,7 +22,7 @@
       "emoji": "🥛",
       "price": 100,
       "desc": "絲滑奶霧，擁抱濃郁的溫柔。",
-      "image": "",
+      "image": "img/latte.jpg",
       "tag": "",
       "soldOut": false,
       "alias": [
