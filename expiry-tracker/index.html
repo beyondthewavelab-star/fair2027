@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- 禁止所有對外連線與外部資源：資料只留在這個分頁 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>到期追蹤</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f5f6f4; --panel:#fff; --ink:#1d2622; --mute:#5b6761; --line:#d9dedb;
+  --accent:#1f5f4a; --on-accent:#fff; --soft:#e6eeea;
+  --over:#a9261c; --soon:#8a5200; --later:#2b5c8a; --warn-bg:#fdf3df; --err-bg:#fbe9e7;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141917; --panel:#1c2320; --ink:#e6ece9; --mute:#9daaa3; --line:#34403a;
+  --accent:#7cc7aa; --on-accent:#10201a; --soft:#26332d;
+  --over:#ff9a8f; --soon:#f0b95c; --later:#8fc0ee; --warn-bg:#3a2f17; --err-bg:#40211e;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:20px;padding-bottom:16px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.15rem;margin:0}
+h3{font-size:1rem;margin:24px 0 8px}
+.source{color:var(--mute);font-size:.875rem;flex:1 1 200px;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-size:.9375rem;padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--accent)}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:.9375rem;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+input:not([type=checkbox]),select{height:40px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+label{font-size:.875rem;color:var(--mute)}
+.field{display:flex;flex-direction:column;gap:2px}
+.check{display:flex;align-items:center;gap:8px;padding-bottom:7px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 14px;color:var(--mute)}
+nav button[aria-selected=true]{border-color:var(--accent);color:var(--ink);font-weight:600}
+main{padding:20px 0 60px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-bottom:20px}
+.msg{padding:12px 16px;border-radius:6px;background:var(--soft);margin-bottom:16px}
+.msg.warn{background:var(--warn-bg)} .msg.err{background:var(--err-bg)}
+.msg p{margin:0} .msg ul{margin:8px 0 0;padding-left:20px;max-height:260px;overflow:auto;font-size:.9375rem}
+.msg summary{cursor:pointer}
+.empty{border:2px dashed var(--line);border-radius:10px;padding:56px 24px;text-align:center}
+.empty h2{font-size:1.25rem;margin-bottom:8px}
+.empty p{color:var(--mute);margin:0 auto 20px;max-width:34em}
+body.drag .empty,body.drag header{background:var(--soft)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:16px;overflow:hidden}
+.group>summary{padding:12px 16px;cursor:pointer;display:flex;align-items:baseline;gap:10px;list-style-position:inside}
+.group>summary::before{content:"▸";color:var(--mute)} .group[open]>summary::before{content:"▾"}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary h2{color:var(--c)}
+.num{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.hint{color:var(--mute);font-size:.875rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{text-align:left;padding:9px 16px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:.8125rem;font-weight:500;white-space:nowrap}
+td{font-variant-numeric:tabular-nums}
+#groups table{min-width:820px;table-layout:fixed}
+#groups th:nth-child(1){width:130px}#groups th:nth-child(3),#groups th:nth-child(4){width:120px}#groups th:nth-child(5){width:125px}#groups th:nth-child(6),#groups th:nth-child(7){width:95px}
+#groups td{overflow-wrap:anywhere}
+td.name{min-width:160px;overflow-wrap:anywhere;white-space:pre-line}
+td.nw,td.days{white-space:nowrap} td.days{color:var(--c);font-weight:600}
+.n{text-align:right}
+.tag{display:inline-block;padding:0 8px;border-radius:4px;background:var(--soft);font-size:.8125rem;white-space:nowrap}
+.none{padding:12px 16px;border-top:1px solid var(--line);color:var(--mute);margin:0}
+.draft{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.draft .field{margin-top:12px} .draft textarea{width:100%;resize:vertical;min-height:220px;line-height:1.6}
+.draft input{width:100%}
+.draft .actions{margin-top:12px;align-items:center}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px}
+.report th,.report td{padding:7px 10px}
+.report h2{font-size:1.35rem}
+.report .hint{margin:4px 0 16px}
+.privacy{color:var(--mute);font-size:.8125rem;margin-top:32px}
+@media (max-width:640px){th,td{padding:8px 10px}.report{padding:16px}}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--mute:#444;--line:#bbb;color-scheme:light}
+  body{font-size:11pt}
+  body.has-report header,body.has-report nav,body.has-report .noprint{display:none!important}
+  main{padding:0}.wrap{max-width:none;padding:0}
+  .report{border:0;padding:0}.scroll{overflow:visible}
+  tr{break-inside:avoid} h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>到期追蹤</h1>
+  <div class="source" id="source"></div>
+  <div class="actions">
+    <button id="template">下載範本</button>
+    <button id="pick" class="primary">匯入 Excel</button>
+    <input id="file" type="file" accept=".xlsx,.xls" hidden aria-label="選擇 Excel 檔">
+  </div>
+</div></header>
+<nav id="nav" hidden><div class="wrap" role="tablist">
+  <button role="tab" data-tab="list" aria-controls="tab-list">清單</button>
+  <button role="tab" data-tab="mail" aria-controls="tab-mail">提醒信</button>
+  <button role="tab" data-tab="report" aria-controls="tab-report">月報</button>
+</div></nav>
+<main><div class="wrap">
+  <div id="messages" class="noprint" aria-live="polite"></div>
+  <section id="empty" class="empty">
+    <h2>匯入 Excel，查看哪些項目快到期</h2>
+    <p>把 .xlsx 檔拖到這裡，或按右上角的「匯入 Excel」。還沒有檔案的話，可以先下載範本填寫。</p>
+  </section>
+  <div id="app" hidden>
+    <div class="bar noprint">
+      <div class="field"><label for="base">基準日</label><input id="base" type="date" min="1912-01-01" max="9999-12-31"></div>
+      <button id="today">回到今天</button>
+    </div>
+    <section id="tab-list" role="tabpanel">
+      <div class="bar">
+        <div class="field"><label for="q">搜尋項目</label><input id="q" type="search"></div>
+        <div class="field"><label for="f-type">類型</label><select id="f-type"></select></div>
+        <div class="field"><label for="f-owner">負責人</label><select id="f-owner"></select></div>
+        <div class="check"><input id="f-remind" type="checkbox"><label for="f-remind">只看該提醒</label></div>
+      </div>
+      <div id="groups"></div>
+    </section>
+    <section id="tab-mail" role="tabpanel" hidden>
+      <p class="hint">收錄全部「該提醒」的項目，不受清單篩選影響。工具不會寄信；變更基準日或重新匯入時，草稿會重新產生，修改過的內容不會保留。</p>
+      <div id="drafts"></div>
+    </section>
+    <section id="tab-report" role="tabpanel" hidden>
+      <div class="bar noprint">
+        <div class="field"><label for="r-year">年</label><select id="r-year"></select></div>
+        <div class="field"><label for="r-month">月</label><select id="r-month"></select></div>
+        <button id="r-copy">複製月報</button>
+        <button id="r-print">列印／存成 PDF</button>
+        <span class="hint" id="r-status" role="status"></span>
+      </div>
+      <div id="report" class="report"></div>
+    </section>
+  </div>
+  <p class="privacy noprint">資料只在這個分頁中處理，不會上傳，也不會儲存。關閉或重新整理後需要重新匯入。</p>
+</div></main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+/** 建立元素。文字一律走 textContent，Excel 內容不會被當成 HTML。 */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'style') el.style.cssText = v;
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter(k => k != null && k !== false));
+  return el;
+}
+
+/* ---------- 日期：一律用「1970-01-01 起的天數」計算，避開時區問題 ---------- */
+const DAY = 86400000;
+const pad = n => String(n).padStart(2, '0');
+function toDay(y, m, d) {
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.getTime() / DAY : null;
+}
+function fmt(day) {
+  const t = new Date(day * DAY);
+  return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+}
+function today() { const n = new Date(); return toDay(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+
+/* ---------- 讀取 .xlsx（zip + XML） ---------- */
+class ImportError extends Error {}
+const MAX_FILE = 30e6, MAX_PART = 300e6;
+
+function readZip(buf) {
+  const v = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--)
+    if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('no zip directory');
+  const files = new Map();
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n > 0; n--) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error('bad zip entry');
+    const nameLen = v.getUint16(p + 28, true);
+    files.set(new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nameLen)), {
+      method: v.getUint16(p + 10, true), csize: v.getUint32(p + 20, true),
+      size: v.getUint32(p + 24, true), offset: v.getUint32(p + 42, true)
+    });
+    p += 46 + nameLen + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return async name => {
+    const f = files.get(name);
+    if (!f) return null;
+    if (f.size > MAX_PART) throw new ImportError('檔案內容太大，無法讀取。');
+    const start = f.offset + 30 + v.getUint16(f.offset + 26, true) + v.getUint16(f.offset + 28, true);
+    const raw = u8.subarray(start, start + f.csize);
+    if (f.method === 0) return new TextDecoder().decode(raw);
+    if (f.method !== 8) throw new Error('unsupported compression');
+    return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+}
+function parseXml(text) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('bad xml');
+  return doc;
+}
+const tags = (node, name) => Array.from(node.getElementsByTagNameNS('*', name));
+const unescapeX = s => s.replace(/_x([0-9A-Fa-f]{4})_/g, (_, c) => String.fromCharCode(parseInt(c, 16)));
+/** 合併 <t> 文字，略過注音／拼音標註 (rPh) */
+const richText = node => unescapeX(tags(node, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join(''));
+function colIndex(ref) {
+  let n = 0;
+  for (const ch of ref) { if (ch < 'A' || ch > 'Z') break; n = n * 26 + ch.charCodeAt(0) - 64; }
+  return n - 1;
+}
+function isDateFormat(id, code) {
+  if ((id >= 14 && id <= 17) || id === 22 || (id >= 27 && id <= 36) || (id >= 50 && id <= 58)) return true;
+  if (!code) return false;
+  const c = code.replace(/"[^"]*"|\\.|\[[^\]]*\]|_.|\*./g, '').split(';')[0];
+  return /[yd]/i.test(c) || /e.*m/i.test(c);
+}
+
+async function readXlsx(file) {
+  if (file.size > MAX_FILE) throw new ImportError('檔案超過 30 MB，請先移除不需要的工作表或圖片。');
+  const buf = await file.arrayBuffer();
+  const sig = new Uint8Array(buf.slice(0, 4));
+  if (sig[0] === 0xD0 && sig[1] === 0xCF)
+    throw new ImportError('這是舊版 .xls，或設有開啟密碼的檔案。請在 Excel 移除密碼，並另存為 .xlsx 後再匯入。');
+  if (typeof DecompressionStream === 'undefined')
+    throw new ImportError('這個瀏覽器版本太舊，無法讀取 Excel。請更新瀏覽器後再試。');
+  if (sig[0] !== 0x50 || sig[1] !== 0x4B)
+    throw new ImportError('這不是 .xlsx 檔，或檔案已損毀。請在 Excel 重新另存為 .xlsx 後再匯入。');
+  try { return await readWorkbook(readZip(buf)); }
+  catch (err) {
+    if (err instanceof ImportError) throw err;
+    console.error(err);
+    throw new ImportError('檔案無法讀取，可能已損毀。請在 Excel 重新另存為 .xlsx 後再匯入。');
+  }
+}
+async function readWorkbook(read) {
+  const wb = parseXml(await read('xl/workbook.xml'));
+  const rels = parseXml(await read('xl/_rels/workbook.xml.rels'));
+  const targets = {};
+  for (const r of tags(rels, 'Relationship')) {
+    const t = r.getAttribute('Target');
+    targets[r.getAttribute('Id')] = { type: r.getAttribute('Type'), path: t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '') };
+  }
+  const relId = s => Array.from(s.attributes).find(a => a.localName === 'id' && a.prefix).value;
+  const sheets = tags(wb, 'sheet').filter(s => /\/worksheet$/.test((targets[relId(s)] || {}).type));
+  const sheet = sheets.find(s => !/hidden/i.test(s.getAttribute('state') || '')) || sheets[0];
+  const pr = tags(wb, 'workbookPr')[0];
+  const epoch = pr && /^(1|true)$/.test(pr.getAttribute('date1904') || '') ? 24107 : 25569;
+
+  const part = async suffix => {
+    const t = Object.values(targets).find(x => x.type.endsWith('/' + suffix));
+    const text = t && await read(t.path);
+    return text ? parseXml(text) : null;
+  };
+  const sst = await part('sharedStrings');
+  const strings = sst ? tags(sst, 'si').map(richText) : [];
+  const styles = await part('styles');
+  let dateStyle = [];
+  if (styles) {
+    const codes = {};
+    for (const n of tags(styles, 'numFmt')) codes[n.getAttribute('numFmtId')] = n.getAttribute('formatCode');
+    const xfs = tags(styles, 'cellXfs')[0];
+    if (xfs) dateStyle = tags(xfs, 'xf').map(x => { const id = +x.getAttribute('numFmtId'); return isDateFormat(id, codes[id]); });
+  }
+
+  const doc = parseXml(await read(targets[relId(sheet)].path));
+  const rows = new Map();
+  let rowNo = 0;
+  for (const row of tags(doc, 'row')) {
+    rowNo = +row.getAttribute('r') || rowNo + 1;
+    const cells = [];
+    let col = -1;
+    for (const c of tags(row, 'c')) {
+      const ref = c.getAttribute('r');
+      col = ref ? colIndex(ref) : col + 1;
+      const type = c.getAttribute('t'), vEl = tags(c, 'v')[0];
+      const raw = vEl ? vEl.textContent : '';
+      let val = null;
+      if (type === 'inlineStr') val = richText(c);
+      else if (raw === '') continue;
+      else if (type === 's') val = strings[+raw];
+      else if (type === 'str') val = unescapeX(raw);
+      else if (type === 'd') val = raw.replace('T', ' ');
+      else if (type === 'e') val = { error: raw };
+      else if (type === 'b') val = raw === '1' ? 'TRUE' : 'FALSE';
+      else if (dateStyle[+c.getAttribute('s')]) val = { day: Math.floor(+raw) - epoch };
+      else val = +raw;
+      if (val !== '' && val != null) cells[col] = val;
+    }
+    if (cells.some(x => typeof x !== 'string' ? x != null : x.trim())) rows.set(rowNo, cells);
+  }
+  // 合併儲存格：Excel 只在左上角存值，補到有資料的其他列
+  for (const m of tags(doc, 'mergeCell')) {
+    const [a, b = a] = m.getAttribute('ref').split(':');
+    const r1 = +a.replace(/\D/g, ''), r2 = +b.replace(/\D/g, ''), c = colIndex(a);
+    if (r1 === r2 || !rows.has(r1)) continue;
+    const val = rows.get(r1)[c];
+    for (const [r, cells] of rows) if (r > r1 && r <= r2 && cells[c] == null) cells[c] = val;
+  }
+  return { rows, sheetName: sheet.getAttribute('name'), sheetCount: sheets.length };
+}
+
+/* ---------- 欄位檢查 ---------- */
+const FIELDS = {
+  item: ['項目', '項目名稱'], type: ['類型'], owner: ['負責人'], due: ['到期日', '到期日期'],
+  lead: ['提前提醒天數', '提醒天數'], email: ['email', 'e-mail', '電子郵件', '信箱'], status: ['狀態']
+};
+const LABEL = { item: '項目', type: '類型', owner: '負責人', due: '到期日', lead: '提前提醒天數', email: 'Email', status: '狀態' };
+const NO_TYPE = '未分類', NO_OWNER = '未指定', DEFAULT_LEAD = 30;
+
+function cellText(v) {
+  if (v == null) return '';
+  if (typeof v === 'object') return 'day' in v ? fmt(v.day) : v.error;
+  return String(v).replace(/\r\n?/g, '\n').trim();
+}
+/** 回傳天數，或以 Error 說明原因 */
+function parseDue(v) {
+  const s = cellText(v).normalize('NFKC');
+  if (!s) throw new Error('到期日空白');
+  if (typeof v === 'object') {
+    if (v.error) throw new Error(`到期日是公式錯誤 ${v.error}`);
+    if (v.day < toDay(1912, 1, 1) || v.day > toDay(9999, 12, 31)) throw new Error('到期日超出可用範圍');
+    return v.day;
+  }
+  if (typeof v === 'number') throw new Error(`到期日「${s}」是一般數字，請把儲存格改成日期格式`);
+  const m = s.match(/^(民國)?\s*(\d{1,4})\s*([-/.年])\s*(\d{1,2})\s*([-/.月])\s*(\d{1,2})\s*日?(?:\s+[\d:.]+Z?)?$/);
+  if (!m) throw new Error(`到期日「${s}」看不懂，請用 2027-01-25 這類格式`);
+  let y = +m[2];
+  if (m[1] || m[2].length === 3) y += 1911;
+  else if (m[2].length < 4) throw new Error(`到期日「${s}」的年月日順序不明，請用 2027-01-25 這類格式`);
+  const day = toDay(y, +m[4], +m[6]);
+  if (day == null || y < 1912) throw new Error(`到期日「${s}」不是有效的日期`);
+  return day;
+}
+function parseLead(v) {
+  const s = cellText(v).normalize('NFKC').replace(/\s*[天日]$/, '');
+  if (!s) return null;
+  if (!/^\d{1,5}$/.test(s)) throw new Error(`提前提醒天數「${s}」必須是 0 以上的整數`);
+  return +s;
+}
+function parseSheet({ rows }) {
+  if (!rows.size) throw new ImportError('第一個工作表是空的。');
+  const norm = v => cellText(v).normalize('NFKC').replace(/[\s*]/g, '').toLowerCase();
+  const mapCols = cells => {
+    const cols = {}, dup = [];
+    Array.from(cells, norm).forEach((name, i) => {
+      for (const k in FIELDS) if (FIELDS[k].includes(name)) { if (k in cols) dup.push(LABEL[k]); else cols[k] = i; }
+    });
+    return { cols, dup };
+  };
+  // 標題列上方可能有表名，所以在前 10 個有內容的列中，找認得最多欄位的一列
+  let best = null;
+  for (const [no, cells] of [...rows].slice(0, 10)) {
+    const r = { no, ...mapCols(cells) };
+    if (!best || Object.keys(r.cols).length > Object.keys(best.cols).length) best = r;
+  }
+  const missing = ['item', 'due'].filter(k => !(k in best.cols)).map(k => `「${LABEL[k]}」`);
+  if (missing.length) throw new ImportError(`找不到必要欄位：${missing.join('、')}。請確認標題列的欄位名稱。`);
+  if (best.dup.length) throw new ImportError(`欄位「${best.dup[0]}」出現不只一次，請只留一欄。`);
+
+  const items = [], errors = [], warnings = [];
+  for (const k of ['owner', 'lead']) if (!(k in best.cols))
+    warnings.push(k === 'owner' ? '沒有「負責人」欄，全部歸為「未指定」' : `沒有「提前提醒天數」欄，全部以 ${DEFAULT_LEAD} 天計`);
+  let dataRows = 0;
+  for (const [no, cells] of rows) {
+    if (no <= best.no) continue;
+    const get = k => k in best.cols ? cells[best.cols[k]] : undefined;
+    if (!Object.keys(best.cols).some(k => cellText(get(k)))) continue;
+    dataRows++;
+    const why = [], it = { row: no };
+    const attempt = fn => { try { return fn(); } catch (e) { why.push(e.message); } };
+    it.item = cellText(get('item'));
+    if (!it.item) why.push('項目空白');
+    it.due = attempt(() => parseDue(get('due')));
+    it.lead = attempt(() => parseLead(get('lead')));
+    if (why.length) { errors.push(`第 ${no} 列：${why.join('；')}`); continue; }
+    it.type = cellText(get('type')) || NO_TYPE;
+    it.owner = cellText(get('owner'));
+    it.done = /^已?完成$/.test(cellText(get('status')));
+    it.email = cellText(get('email'));
+    const note = [];
+    if (it.lead == null) { it.lead = DEFAULT_LEAD; if ('lead' in best.cols) note.push(`提前提醒天數空白，以 ${DEFAULT_LEAD} 天計`); }
+    if (!it.owner && 'owner' in best.cols) note.push('負責人空白，歸為「未指定」');
+    it.owner = it.owner || NO_OWNER;
+    if (it.email && !/^[^\s@?&,;:<>"]+@[^\s@?&,;:<>"]+\.[^\s@?&,;:<>"]+$/.test(it.email)) {
+      note.push(`Email「${it.email}」格式不正確，未採用`); it.email = '';
+    }
+    if (note.length && !it.done) warnings.push(`第 ${no} 列：${note.join('；')}`);
+    items.push(it);
+  }
+  if (!dataRows) throw new ImportError('檔案只有標題列，沒有資料。');
+  return { items, errors, warnings };
+}
+
+/* ---------- 分類 ---------- */
+const GROUPS = [
+  { key: 'over', name: '已逾期', color: 'var(--over)', open: true },
+  { key: 'd30', name: '30 天內', color: 'var(--soon)', open: true },
+  { key: 'd90', name: '90 天內', note: '31 到 90 天', color: 'var(--later)', open: true },
+  { key: 'other', name: '其他', note: '超過 90 天', color: 'var(--mute)', open: false }
+];
+const groupOf = left => left < 0 ? 'over' : left <= 30 ? 'd30' : left <= 90 ? 'd90' : 'other';
+const leftText = n => n < 0 ? `已逾期 ${-n} 天` : n === 0 ? '今天到期' : `剩 ${n} 天`;
+
+const state = { items: null, base: today(), auto: true, tab: 'list', year: 0, month: 0 };
+/** 未完成項目，附上剩餘天數、分類、是否該提醒，依到期日排序 */
+function active() {
+  return state.items.filter(i => !i.done).map(i => {
+    const left = i.due - state.base;
+    return { ...i, left, group: groupOf(left), remind: left <= i.lead };
+  }).sort((a, b) => a.due - b.due || a.row - b.row);
+}
+
+/* ---------- 清單 ---------- */
+function fillSelect(el, values) {
+  const keep = el.value;
+  el.replaceChildren(h('option', { value: '' }, '全部'), ...values.map(v => h('option', { value: 'v' + v }, v)));
+  el.value = values.includes(keep.slice(1)) ? keep : '';
+}
+const uniq = (list, key) => [...new Set(list.map(i => i[key]))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+function renderList() {
+  const q = $('q').value.trim().toLowerCase(), t = $('f-type').value, o = $('f-owner').value;
+  const list = active().filter(i => (!q || i.item.toLowerCase().includes(q)) && (!t || 'v' + i.type === t)
+    && (!o || 'v' + i.owner === o) && (!$('f-remind').checked || i.remind));
+  const wasOpen = {};
+  document.querySelectorAll('#groups details').forEach(d => wasOpen[d.dataset.key] = d.open);
+  $('groups').replaceChildren(...GROUPS.map(g => {
+    const rows = list.filter(i => i.group === g.key), remind = rows.filter(i => i.remind).length;
+    return h('details', { class: 'group', 'data-key': g.key, open: wasOpen[g.key] ?? g.open, style: `--c:${g.color}` },
+      h('summary', {}, h('h2', {}, g.name), h('span', { class: 'num' }, `${rows.length} 件`),
+        h('span', { class: 'hint' }, [g.note, g.key !== 'over' && remind ? `${remind} 件該提醒` : ''].filter(Boolean).join('，'))),
+      rows.length ? h('div', { class: 'scroll' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['剩餘時間', '項目', '類型', '負責人', '到期日', '提前提醒', '提醒'].map(x => h('th', { scope: 'col' }, x)))),
+        h('tbody', {}, rows.map(i => h('tr', {},
+          h('td', { class: 'days' }, leftText(i.left)), h('td', { class: 'name' }, i.item), h('td', {}, i.type), h('td', {}, i.owner),
+          h('td', { class: 'nw' }, fmt(i.due)), h('td', { class: 'nw' }, `${i.lead} 天`),
+          h('td', {}, i.remind ? h('span', { class: 'tag' }, '該提醒') : '')))))) : h('p', { class: 'none' }, '沒有符合的項目'));
+  }));
+}
+
+/* ---------- 提醒信 ---------- */
+const MAILTO_MAX = 1900; // 部分郵件軟體與 Windows 約在 2,000 字元截斷
+const oneLine = s => s.replace(/\s*\n\s*/g, ' ');
+function mailto(to, subject, body) {
+  const addr = to.split(/[,;，；\s]+/).filter(Boolean).map(a => encodeURIComponent(a).replace(/%40/g, '@')).join(',');
+  const head = `mailto:${addr}?subject=${encodeURIComponent(subject)}`;
+  const full = `${head}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+  return full.length <= MAILTO_MAX ? { url: full, long: false } : { url: head, long: true };
+}
+function buildDrafts() {
+  const byOwner = new Map();
+  for (const i of active()) if (i.remind) byOwner.set(i.owner, [...(byOwner.get(i.owner) || []), i]);
+  return [...byOwner].sort(([a], [b]) => (a === NO_OWNER) - (b === NO_OWNER) || a.localeCompare(b, 'zh-Hant')).map(([owner, list]) => {
+    const over = list.filter(i => i.left < 0), soon = list.filter(i => i.left >= 0);
+    const section = (title, rows) => rows.length ? [`【${title}】${rows.length} 項`,
+      ...rows.map((i, n) => `${n + 1}. ${oneLine(i.item)}（${oneLine(i.type)}）：${fmt(i.due)} 到期，${leftText(i.left)}`), ''] : [];
+    return {
+      owner, count: list.length, emails: owner === NO_OWNER ? [] : [...new Set(list.map(i => i.email).filter(Boolean))],
+      subject: `【到期提醒】${list.length} 項待處理` + (over.length ? `，其中 ${over.length} 項已逾期` : ''),
+      body: [owner === NO_OWNER ? '您好：' : `${oneLine(owner)} 您好：`, '', `截至 ${fmt(state.base)}，以下項目需要處理：`, '',
+        ...section('已逾期', over), ...section('即將到期', soon), '處理完成後請回覆，以便更新紀錄。謝謝。'].join('\n')
+    };
+  });
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const t = h('textarea', { style: 'position:fixed;opacity:0' }); t.value = text;
+    document.body.append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove(); return ok;
+  }
+}
+const COPY_FAIL = '無法複製，請手動選取文字';
+function renderDrafts() {
+  const drafts = buildDrafts();
+  $('drafts').replaceChildren(...(drafts.length ? drafts.map((d, n) => {
+    const to = h('input', { id: `to${n}`, placeholder: 'name@example.com' }); to.value = d.emails.join(', ');
+    const subject = h('input', { id: `sub${n}` }); subject.value = d.subject;
+    const body = h('textarea', { id: `body${n}`, rows: Math.min(20, d.body.split('\n').length + 1) }); body.value = d.body;
+    const status = h('span', { class: 'hint', role: 'status' }), size = h('p', { class: 'hint' });
+    const open = h('a', { class: 'btn', onclick: () => {
+      if (mailto(to.value, subject.value, body.value).long)
+        copy(body.value).then(ok => status.textContent = ok ? '內文已複製，請貼到新郵件中' : COPY_FAIL);
+    } }, '用郵件軟體開啟');
+    const sync = () => {
+      const m = mailto(to.value, subject.value, body.value);
+      open.href = m.url;
+      size.textContent = m.long ? '內文較長，郵件軟體可能截斷。開啟時只帶入收件人和主旨，內文會自動複製，請自行貼上。' : '';
+      size.hidden = !m.long; status.textContent = '';
+    };
+    [to, subject, body].forEach(el => el.addEventListener('input', sync)); sync();
+    const field = (label, el) => h('div', { class: 'field' }, h('label', { for: el.id }, label), el);
+    return h('article', { class: 'draft' },
+      h('h2', {}, d.owner, ' ', h('span', { class: 'hint' }, `${d.count} 項`)),
+      d.owner === NO_OWNER && h('p', { class: 'msg warn' }, '這些項目沒有負責人，請在 Excel 補上，或自行填寫收件人。'),
+      d.emails.length > 1 && h('p', { class: 'msg warn' }, '這位負責人在 Excel 中有多個 Email，請確認收件人。'),
+      field('收件人', to), field('主旨', subject), field('內文', body), size,
+      h('div', { class: 'actions' },
+        h('button', { onclick: async () => status.textContent = await copy(body.value) ? '已複製內文' : COPY_FAIL }, '複製內文'), open, status));
+  }) : [h('p', { class: 'msg' }, '目前沒有該提醒的項目。')]));
+}
+
+/* ---------- 月報 ---------- */
+function buildReport(y, m) {
+  const list = active(), first = toDay(y, m, 1), next = m === 12 ? toDay(y + 1, 1, 1) : toDay(y, m + 1, 1);
+  const n = new Date(next * DAY), after = n.getUTCMonth() === 11 ? toDay(n.getUTCFullYear() + 1, 1, 1) : toDay(n.getUTCFullYear(), n.getUTCMonth() + 2, 1);
+  const inMonth = i => i.due >= first && i.due < next;
+  const due = list.filter(inMonth), upcoming = list.filter(i => i.due >= next && i.due < after), over = list.filter(i => i.left < 0);
+  const done = state.items.filter(i => i.done);
+  const count = g => list.filter(i => i.group === g).length;
+  const stat = key => ({ headers: [LABEL[key], '未完成', '已逾期', '30 天內', '90 天內', '其他', '當月到期'],
+    rows: uniq(list, key).map(v => { const r = list.filter(i => i[key] === v);
+      return [v, r.length, ...GROUPS.map(g => r.filter(i => i.group === g.key).length), r.filter(inMonth).length]; }) });
+  const detail = rows => ({ headers: ['到期日', '項目', '類型', '負責人', '狀況'], rows: rows.map(i => [fmt(i.due), i.item, i.type, i.owner, leftText(i.left)]) });
+  return {
+    title: `${y} 年 ${m} 月到期月報`,
+    note: `基準日 ${fmt(state.base)}。依匯入當下的 Excel 計算，不代表過去月份當時的狀態。`,
+    sections: [
+      { title: '摘要', headers: ['指標', '件數'], rows: [['當月到期（未完成）', due.length], ['截至基準日已逾期', over.length], ['下月到期', upcoming.length],
+        ['30 天內', count('d30')], ['90 天內（31 到 90 天）', count('d90')], ['其他（超過 90 天）', count('other')], ['未完成合計', list.length],
+        ['已完成合計', done.length], ['已完成，且到期日在當月', done.filter(inMonth).length]] },
+      { title: `當月到期（${due.length} 件）`, ...detail(due) },
+      { title: `截至基準日已逾期（${over.length} 件）`, ...detail(over) },
+      { title: `下月到期（${upcoming.length} 件）`, ...detail(upcoming) },
+      { title: '依類型統計', ...stat('type') }, { title: '依負責人統計', ...stat('owner') }
+    ]
+  };
+}
+const reportText = r => [r.title, r.note, '', ...r.sections.flatMap(s => [`■ ${s.title}`,
+  ...(s.rows.length ? [s.headers, ...s.rows].map(x => x.map(c => oneLine(String(c))).join('\t')) : ['無']), ''])].join('\n').trim();
+function renderReport() {
+  const r = buildReport(state.year, state.month);
+  $('r-status').textContent = '';
+  $('report').replaceChildren(h('h2', {}, r.title), h('p', { class: 'hint' }, r.note), ...r.sections.flatMap(s => [h('h3', {}, s.title),
+    s.rows.length ? h('div', { class: 'scroll' }, h('table', {},
+      h('thead', {}, h('tr', {}, s.headers.map((x, i) => h('th', { scope: 'col', class: typeof s.rows[0][i] === 'number' ? 'n' : null }, x)))),
+      h('tbody', {}, s.rows.map(row => h('tr', {}, row.map((c, i) => h('td', { class: typeof c === 'number' ? 'n' : s.headers[i] === '項目' ? 'name' : null }, String(c)))))))) : h('p', { class: 'hint' }, '無')]));
+}
+function setReportYears() {
+  const years = [state.year, new Date(state.base * DAY).getUTCFullYear(), ...state.items.map(i => new Date(i.due * DAY).getUTCFullYear())];
+  $('r-year').replaceChildren(...[...new Set(years)].sort((a, b) => a - b).map(y => h('option', { value: y }, String(y))));
+  $('r-year').value = state.year; $('r-month').value = state.month;
+}
+
+/* ---------- 畫面 ---------- */
+function showTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  for (const t of ['list', 'mail', 'report']) $('tab-' + t).hidden = t !== tab;
+  document.body.classList.toggle('has-report', tab === 'report');
+}
+function renderAll() {
+  $('base').value = fmt(state.base);
+  if (!state.items) return;
+  const list = active();
+  fillSelect($('f-type'), uniq(list, 'type')); fillSelect($('f-owner'), uniq(list, 'owner'));
+  setReportYears(); renderList(); renderDrafts(); renderReport();
+}
+function setBase(day, auto) {
+  const d = new Date(day * DAY);
+  Object.assign(state, { base: day, auto, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 });
+  renderAll();
+}
+function message(kind, text, lines) {
+  return h('div', { class: `msg ${kind}` }, lines && lines.length
+    ? h('details', { open: kind === 'err' }, h('summary', {}, text), h('ul', {}, lines.map(l => h('li', {}, l)))) : h('p', {}, text));
+}
+let importSeq = 0;
+async function importFile(file) {
+  const seq = ++importSeq;
+  const kept = () => state.items ? '原本的清單保留不變。' : '';
+  try {
+    $('messages').replaceChildren(message('', `正在讀取 ${file.name}…`));
+    const book = await readXlsx(file);
+    const { items, errors, warnings } = parseSheet(book);
+    if (seq !== importSeq) return;
+    if (!items.length) { $('messages').replaceChildren(message('err', `沒有任何一列可以匯入，請修正後再試。${kept()}`, errors)); return; }
+    state.items = items;
+    const done = items.filter(i => i.done).length;
+    $('source').textContent = `${file.name}，工作表「${book.sheetName}」`;
+    $('messages').replaceChildren(
+      message('', `已匯入 ${items.length} 列` + (done ? `，其中 ${done} 列已完成，不列入清單。` : '。') + (book.sheetCount > 1 ? `檔案有多個工作表，只讀取「${book.sheetName}」。` : '')),
+      ...(errors.length ? [message('err', `${errors.length} 列有錯，沒有匯入`, errors)] : []),
+      ...(warnings.length ? [message('warn', `${warnings.length} 則提醒，請確認`, warnings)] : []));
+    $('empty').hidden = true; $('app').hidden = false; $('nav').hidden = false;
+    renderAll();
+  } catch (err) {
+    if (seq !== importSeq) return;
+    if (!(err instanceof ImportError)) console.error(err);
+    $('messages').replaceChildren(message('err', (err instanceof ImportError ? err.message : '匯入時發生問題，請再試一次。') + kept()));
+  }
+}
+
+/* ---------- 範本（產生 .xlsx） ---------- */
+function crc32(u8) {
+  let c = -1;
+  for (const b of u8) { c ^= b; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1)); }
+  return ~c >>> 0;
+}
+function makeZip(files) {
+  const enc = new TextEncoder(), out = [], dir = [];
+  let pos = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), data = enc.encode(text), head = new DataView(new ArrayBuffer(26));
+    head.setUint16(0, 20, true); head.setUint16(8, 0x21, true); // 1980-01-01
+    head.setUint32(10, crc32(data), true); head.setUint32(14, data.length, true); head.setUint32(18, data.length, true); head.setUint16(22, n.length, true);
+    const c = new DataView(new ArrayBuffer(20)); c.setUint32(16, pos, true);
+    out.push(new Uint8Array([0x50, 0x4B, 3, 4]), head.buffer, n, data);
+    dir.push(new Uint8Array([0x50, 0x4B, 1, 2, 20, 0]), head.buffer, new Uint8Array(c.buffer, 6, 14), n);
+    pos += 30 + n.length + data.length;
+  }
+  const size = dir.reduce((s, p) => s + p.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, size, true); end.setUint32(16, pos, true);
+  return new Blob([...out, ...dir, end.buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function makeTemplate() {
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006/relationships';
+  const C = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const sheet = (cols, rows) => `${X}<worksheet xmlns="${M}"><cols>${cols.map(([w, s], i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" style="${s}" customWidth="1"/>`).join('')}</cols><sheetData>${
+    rows.map((r, i) => `<row r="${i + 1}">${r.map((t, c) => `<c r="${'ABCDEFG'[c]}${i + 1}" t="inlineStr" s="${i ? 0 : 1}"><is><t>${t}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  return makeZip([
+    ['[Content_Types].xml', `${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${C}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${C}worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${C}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${C}styles+xml"/></Types>`],
+    ['_rels/.rels', `${X}<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${X}<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="到期清單" sheetId="1" r:id="rId1"/><sheet name="填寫說明" sheetId="2" r:id="rId2"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${X}<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `${X}<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="12"/><name val="Microsoft JhengHei"/></font><font><b/><sz val="12"/><name val="Microsoft JhengHei"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`],
+    ['xl/worksheets/sheet1.xml', sheet([[34, 0], [14, 0], [14, 0], [16, 2], [18, 0], [28, 0], [12, 0]], [['項目', '類型', '負責人', '到期日', '提前提醒天數', 'Email', '狀態']])],
+    ['xl/worksheets/sheet2.xml', sheet([[18, 0], [10, 0], [60, 0], [26, 0]], [['欄位', '必填', '說明', '範例'],
+      ['項目', '是', '要追蹤的項目名稱', '辦公室租約'], ['類型', '否', '空白時歸為「未分類」', '合約'], ['負責人', '否', '空白時歸為「未指定」', '王小明'],
+      ['到期日', '是', 'Excel 日期、西元或民國年月日', '2027-01-25 或 116/1/25'], ['提前提醒天數', '否', '到期前幾天開始提醒，0 以上的整數；空白時以 30 天計', '30'],
+      ['Email', '否', '自動帶入提醒信的收件人', 'name@example.com'], ['狀態', '否', '填「完成」後不再列入清單和提醒', '完成']])]
+  ]);
+}
+
+/* ---------- 事件 ---------- */
+$('pick').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; if (f) importFile(f); e.target.value = ''; };
+$('template').onclick = () => {
+  const url = URL.createObjectURL(makeTemplate());
+  h('a', { href: url, download: '到期追蹤範本.xlsx' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+};
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
+addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); const f = e.dataTransfer.files[0]; if (f) importFile(f); });
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$('base').onchange = e => {
+  const m = e.target.value.match(/^(\d{4})-(\d\d)-(\d\d)$/), day = m && toDay(+m[1], +m[2], +m[3]);
+  if (day != null && +m[1] >= 1912) setBase(day, day === today()); else e.target.value = fmt(state.base);
+};
+$('today').onclick = () => setBase(today(), true);
+$('q').oninput = $('f-type').onchange = $('f-owner').onchange = $('f-remind').onchange = renderList;
+$('r-month').append(...Array.from({ length: 12 }, (_, i) => h('option', { value: i + 1 }, String(i + 1))));
+$('r-year').onchange = $('r-month').onchange = () => { state.year = +$('r-year').value; state.month = +$('r-month').value; renderReport(); };
+$('r-copy').onclick = async () => $('r-status').textContent = await copy(reportText(buildReport(state.year, state.month))) ? '已複製月報' : COPY_FAIL;
+$('r-print').onclick = () => { const t = document.title; document.title = buildReport(state.year, state.month).title; print(); document.title = t; };
+// 分頁開過午夜時，跟著換成新的「今天」
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.auto && state.base !== today()) setBase(today(), true); });
+showTab('list'); setBase(today(), true);
+</script>
+</body>
+</html>
